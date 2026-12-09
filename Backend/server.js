@@ -1,27 +1,31 @@
 const express = require('express')
-const app = express()
-require('dotenv').config()
-const mongoose = require('mongoose')
+const connectDB = require('./config/db')
+const errorHandler = require('./middleware/errorMiddleware')
 
+require('dotenv').config()
+
+const app = express()
+
+connectDB().catch((err) => {
+  console.error('DB connection error:', err.message)
+})
+
+app.disable('x-powered-by')
 app.use(express.json())
 
-if (process.env.MONGO_URL) {
-  mongoose.connect(process.env.MONGO_URL)
-    .then(() => {
-      console.log("DB connected")
-    })
-    .catch((err) => {
-      console.log("DB connection error:", err.message)
-    })
-} else {
-  console.warn("MONGO_URL not set; skipping MongoDB connection")
-}
+app.use('/tasks', require('./routes/taskRoutes'))
 
 app.get('/api', (req, res) => {
-  res.send("Get api working+")
+  res.send('Get api working+')
 })
 
+app.use(errorHandler)
+
 const PORT = process.env.PORT || 3000
-app.listen(PORT, () => {
-  console.log(`server running on ${PORT}`)
-})
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`server running on ${PORT}`)
+  })
+}
+
+module.exports = app
