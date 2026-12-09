@@ -10,6 +10,7 @@ import Login from './components/Login'
 import Register from './components/Register'
 import Task from './pages/Task'
 import AIChat from './components/ui/AIChat'
+import Chat from './pages/Chat'
 
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
         <Route path="/productDetails/:id" element={<ProductDetails />} />
         <Route path="/task" element={<Task />} />
         <Route path="/ai" element={<AIChat />} />
+        <Route path="/chat" element={<Chat />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
       </Routes>

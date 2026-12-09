@@ -1,4 +1,6 @@
 const express = require('express')
+const http = require('http')
+const { Server } = require('socket.io')
 const cors = require('cors')
 const cookieParser = require('cookie-parser')
 const connectDB = require('./config/db')
@@ -12,10 +14,19 @@ connectDB().catch((err) => {
   console.error('DB connection error:', err.message)
 })
 
+const frontendOrigin = process.env.FRONTEND_URL || 'http://localhost:5173'
+const server = http.createServer(app)
+const io = new Server(server, {
+  cors: {
+    origin: frontendOrigin,
+    credentials: true,
+  },
+})
+
 app.disable('x-powered-by')
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: frontendOrigin,
     credentials: true,
   })
 )
@@ -31,11 +42,13 @@ app.get('/api', (req, res) => {
   res.send('Get api working')
 })
 
+require('./sockets/chatSockets')(io)
+
 app.use(errorHandler)
 
 const PORT = process.env.PORT || 3000
 if (require.main === module) {
-  app.listen(PORT, () => {
+  server.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`)
   })
 }
