@@ -1,5 +1,7 @@
 const errorHandler = (err, req, res, _next) => {
-  res.status(err.statusCode || 500).json({
+  const statusCode =
+    err.name === 'MulterError' ? 400 : err.statusCode || 500
+  res.status(statusCode).json({
     message: err.message || 'Internal server error',
   })
 }

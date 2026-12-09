@@ -27,7 +27,23 @@ const Task = () => {
   }
 
   useEffect(() => {
-    fetchTasks()
+    let active = true
+    const loadTasks = async () => {
+      try {
+        const response = await API.get('/tasks/getTask')
+        if (active) {
+          setTasks(response.data.data || [])
+        }
+      } catch (error) {
+        if (active) {
+          setFeedback(error.response?.data?.msg || 'Please log in to view your tasks')
+        }
+      }
+    }
+    loadTasks()
+    return () => {
+      active = false
+    }
   }, [])
 
   const resetForm = () => {

@@ -3,7 +3,6 @@ import { Input } from "@/components/ui/input"
 import {Button} from "@/components/ui/button"
 import { Label } from '@/components/ui/label'
 import { z } from "zod"
-import React from 'react'
 const registerSchema=z.object({
     name:z.string().min(3,"Name must have minimum of 3 letters "),
     email:z.string().email("Invalid email address"),

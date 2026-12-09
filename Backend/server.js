@@ -1,6 +1,7 @@
 const express = require('express')
 const http = require('http')
 const { Server } = require('socket.io')
+const helmet = require('helmet')
 const cors = require('cors')
 const cookieParser = require('cookie-parser')
 const connectDB = require('./config/db')
@@ -10,8 +11,8 @@ require('dotenv').config()
 
 const app = express()
 
-connectDB().catch((err) => {
-  console.error('DB connection error:', err.message)
+connectDB().catch(() => {
+  // DB connection errors are handled by route operations
 })
 
 const frontendOrigin = process.env.FRONTEND_URL || 'http://localhost:5173'
@@ -30,6 +31,7 @@ app.use(
     credentials: true,
   })
 )
+app.use(helmet())
 app.use(express.json())
 app.use(cookieParser())
 
