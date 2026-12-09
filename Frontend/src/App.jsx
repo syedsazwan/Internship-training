@@ -6,18 +6,24 @@ import Contact from './pages/Contact'
 import Navbar from './components/Navbar'
 import Products from './pages/Products'
 import ProductDetails from './pages/ProductDetails'
+import Login from './components/Login'
+import Register from './components/Register'
+import Task from './pages/Task'
 
 const App = () => {
   return (
     <>
       <Navbar />
       <Routes>
-        <Route path="/" Component={Home} />
-        <Route path="/about" Component={About} />
-        <Route path="/service" Component={Service} />
-        <Route path="/contact" Component={Contact} />
-        <Route path="/products" Component={Products} />
-        <Route path="/productDetails/:id" Component={ProductDetails} />
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/service" element={<Service />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/productDetails/:id" element={<ProductDetails />} />
+        <Route path="/task" element={<Task />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
       </Routes>
     </>
   )
